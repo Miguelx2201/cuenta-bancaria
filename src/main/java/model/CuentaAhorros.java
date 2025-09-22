@@ -19,7 +19,7 @@ public class CuentaAhorros extends Cuenta {
     public String toString() {
         int numTransacciones = numConsignaciones + numRetiros;
         return  "\nCuenta" +
-                "\nEstado:"+isActiva +
+                "\nEstado:"+(isActiva? "Activa" : "Inactiva") +
                 "\nSaldo:" + saldo +
                 "\nNumero de transacciones:" + numTransacciones +
                 "\nComision mensual:" + comisionMensual +

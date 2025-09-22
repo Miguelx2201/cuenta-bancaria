@@ -16,12 +16,22 @@ public class CuentaCorriente extends Cuenta{
         this.sobregiro = sobregiro;
     }
 
+    public String toString() {
+        int numTransacciones = numConsignaciones + numRetiros;
+        return  "\nCuenta" +
+                "\nSaldo:" + saldo +
+                "\nNumero de transacciones:" + numTransacciones +
+                "\nComision mensual:" + comisionMensual +
+                "\nSobregiro:"+sobregiro +
+                "\n";
+    }
+
     @Override
     public String retirar(double monto) {
-        if(monto > saldo) {
+        if(monto >= saldo) {
             saldo = 0;
             sobregiro = Math.abs(saldo-monto);
-        } else saldo -= monto;
+        }   else    saldo -= monto;
         return "Su nuevo saldo es "+saldo;
     }
     @Override
